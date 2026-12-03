@@ -16,7 +16,7 @@ public struct LiveEvent: Codable, Sendable {
     /// The comment a `poll-update` event is for
     public var commentId: String?
     /// The new tallies on a `poll-update` event
-    public var poll: PickCommentPollOptionsOrTotalVotesOrClosesAt?
+    public var poll: CommentPollUpdate?
     public var extraInfo: PubSubLiveEventExtraInfo?
     public var config: JSONValue?
     public var isClosed: Bool?

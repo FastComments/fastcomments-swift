@@ -20,7 +20,7 @@ public struct UpdateQuestionConfigBody: Sendable, Codable, Hashable {
     public var defaultValue: Double?
     public var labelNegative: String?
     public var labelPositive: String?
-    public var customOptions: [QuestionConfigCustomOptionsInner]?
+    public var customOptions: [CreateQuestionConfigBodyCustomOptionsInner]?
     public var subQuestionIds: [String]?
     public var alwaysShowSubQuestions: Bool?
     public var subQuestionConditions: [SubQuestionCondition]?
@@ -28,7 +28,7 @@ public struct UpdateQuestionConfigBody: Sendable, Codable, Hashable {
     public var commentBoxPrompt: String?
     public var reportingOrder: Double?
 
-    public init(name: String? = nil, question: String? = nil, helpText: String? = nil, type: String? = nil, numStars: Double? = nil, min: Double? = nil, max: Double? = nil, defaultValue: Double? = nil, labelNegative: String? = nil, labelPositive: String? = nil, customOptions: [QuestionConfigCustomOptionsInner]? = nil, subQuestionIds: [String]? = nil, alwaysShowSubQuestions: Bool? = nil, subQuestionConditions: [SubQuestionCondition]? = nil, commentBoxCondition: QuestionCondition? = nil, commentBoxPrompt: String? = nil, reportingOrder: Double? = nil) {
+    public init(name: String? = nil, question: String? = nil, helpText: String? = nil, type: String? = nil, numStars: Double? = nil, min: Double? = nil, max: Double? = nil, defaultValue: Double? = nil, labelNegative: String? = nil, labelPositive: String? = nil, customOptions: [CreateQuestionConfigBodyCustomOptionsInner]? = nil, subQuestionIds: [String]? = nil, alwaysShowSubQuestions: Bool? = nil, subQuestionConditions: [SubQuestionCondition]? = nil, commentBoxCondition: QuestionCondition? = nil, commentBoxPrompt: String? = nil, reportingOrder: Double? = nil) {
         self.name = name
         self.question = question
         self.helpText = helpText
@@ -123,7 +123,7 @@ public struct UpdateQuestionConfigBody: Sendable, Codable, Hashable {
         defaultValue = try container.decodeIfPresent(Double.self, forKey: .defaultValue)
         labelNegative = try container.decodeIfPresent(String.self, forKey: .labelNegative)
         labelPositive = try container.decodeIfPresent(String.self, forKey: .labelPositive)
-        customOptions = try container.decodeIfPresent([QuestionConfigCustomOptionsInner].self, forKey: .customOptions)
+        customOptions = try container.decodeIfPresent([CreateQuestionConfigBodyCustomOptionsInner].self, forKey: .customOptions)
         subQuestionIds = try container.decodeIfPresent([String].self, forKey: .subQuestionIds)
         alwaysShowSubQuestions = try container.decodeIfPresent(Bool.self, forKey: .alwaysShowSubQuestions)
         subQuestionConditions = try container.decodeIfPresent([SubQuestionCondition].self, forKey: .subQuestionConditions)

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **rootCommentCount** | **Int64** |  | 
 **commentCount** | **Int64** |  | 
 **createdAt** | **Date** |  | 
-**title** | **String** |  | 
+**title** | **String** |  | [optional] 
 **url** | **String** |  | [optional] 
 **urlId** | **String** |  | 
 **id** | **String** |  | 

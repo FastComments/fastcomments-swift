@@ -9,10 +9,10 @@ import Foundation
 
 public struct GetTenantManualBadgesResponse: Sendable, Codable, Hashable {
 
-    public var badges: [TenantBadge]
+    public var badges: [ModerationTenantBadge]
     public var status: APIStatus
 
-    public init(badges: [TenantBadge], status: APIStatus) {
+    public init(badges: [ModerationTenantBadge], status: APIStatus) {
         self.badges = badges
         self.status = status
     }

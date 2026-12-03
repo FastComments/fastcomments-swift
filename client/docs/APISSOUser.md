@@ -5,16 +5,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **username** | **String** |  | 
-**websiteUrl** | **String** |  | 
-**email** | **String** |  | 
-**signUpDate** | **Int64** |  | 
-**createdFromUrlId** | **String** |  | 
-**loginCount** | **Int** |  | 
-**avatarSrc** | **String** |  | 
-**optedInNotifications** | **Bool** |  | 
-**optedInSubscriptionNotifications** | **Bool** |  | 
-**displayLabel** | **String** |  | 
-**displayName** | **String** |  | 
+**websiteUrl** | **String** |  | [optional] 
+**email** | **String** |  | [optional] 
+**signUpDate** | **Int64** |  | [optional] 
+**createdFromUrlId** | **String** |  | [optional] 
+**loginCount** | **Int** |  | [optional] 
+**avatarSrc** | **String** |  | [optional] 
+**optedInNotifications** | **Bool** |  | [optional] 
+**optedInSubscriptionNotifications** | **Bool** |  | [optional] 
+**displayLabel** | **String** |  | [optional] 
+**displayName** | **String** |  | [optional] 
 **isAccountOwner** | **Bool** |  | [optional] 
 **isAdminAdmin** | **Bool** |  | [optional] 
 **isCommentModeratorAdmin** | **Bool** |  | [optional] 

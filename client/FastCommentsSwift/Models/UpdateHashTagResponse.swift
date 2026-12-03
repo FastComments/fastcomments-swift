@@ -10,9 +10,9 @@ import Foundation
 public struct UpdateHashTagResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var hashTag: TenantHashTag
+    public var hashTag: APIHashTag
 
-    public init(status: APIStatus, hashTag: TenantHashTag) {
+    public init(status: APIStatus, hashTag: APIHashTag) {
         self.status = status
         self.hashTag = hashTag
     }

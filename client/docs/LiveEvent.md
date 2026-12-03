@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **comment** | [**PubSubComment**](PubSubComment.md) |  | [optional] 
 **feedPost** | [**FeedPost**](FeedPost.md) |  | [optional] 
 **commentId** | **String** |  | [optional] 
-**poll** | [**PickCommentPollOptionsOrTotalVotesOrClosesAt**](PickCommentPollOptionsOrTotalVotesOrClosesAt.md) |  | [optional] 
+**poll** | [**CommentPollUpdate**](CommentPollUpdate.md) |  | [optional] 
 **extraInfo** | [**LiveEventExtraInfo**](LiveEventExtraInfo.md) |  | [optional] 
 **config** | **JSONValue** |  | [optional] 
 **isClosed** | **Bool** |  | [optional] 

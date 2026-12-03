@@ -20,7 +20,7 @@ public struct LiveEvent: Sendable, Codable, Hashable {
     public var comment: PubSubComment?
     public var feedPost: FeedPost?
     public var commentId: String?
-    public var poll: PickCommentPollOptionsOrTotalVotesOrClosesAt?
+    public var poll: CommentPollUpdate?
     public var extraInfo: LiveEventExtraInfo?
     public var config: JSONValue?
     public var isClosed: Bool?
@@ -29,7 +29,7 @@ public struct LiveEvent: Sendable, Codable, Hashable {
     public var sc: Int?
     public var changes: [String: Int]?
 
-    public init(type: LiveEventType, timestamp: Int64? = nil, ts: Int64? = nil, broadcastId: String? = nil, userId: String? = nil, badges: [CommentUserBadgeInfo]? = nil, notification: UserNotification? = nil, vote: PubSubVote? = nil, comment: PubSubComment? = nil, feedPost: FeedPost? = nil, commentId: String? = nil, poll: PickCommentPollOptionsOrTotalVotesOrClosesAt? = nil, extraInfo: LiveEventExtraInfo? = nil, config: JSONValue? = nil, isClosed: Bool? = nil, uj: [String]? = nil, ul: [String]? = nil, sc: Int? = nil, changes: [String: Int]? = nil) {
+    public init(type: LiveEventType, timestamp: Int64? = nil, ts: Int64? = nil, broadcastId: String? = nil, userId: String? = nil, badges: [CommentUserBadgeInfo]? = nil, notification: UserNotification? = nil, vote: PubSubVote? = nil, comment: PubSubComment? = nil, feedPost: FeedPost? = nil, commentId: String? = nil, poll: CommentPollUpdate? = nil, extraInfo: LiveEventExtraInfo? = nil, config: JSONValue? = nil, isClosed: Bool? = nil, uj: [String]? = nil, ul: [String]? = nil, sc: Int? = nil, changes: [String: Int]? = nil) {
         self.type = type
         self.timestamp = timestamp
         self.ts = ts

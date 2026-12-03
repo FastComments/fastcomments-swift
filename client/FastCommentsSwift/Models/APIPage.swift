@@ -14,12 +14,12 @@ public struct APIPage: Sendable, Codable, Hashable {
     public var rootCommentCount: Int64
     public var commentCount: Int64
     public var createdAt: Date
-    public var title: String
+    public var title: String?
     public var url: String?
     public var urlId: String
     public var id: String
 
-    public init(isClosed: Bool? = nil, accessibleByGroupIds: [String]? = nil, rootCommentCount: Int64, commentCount: Int64, createdAt: Date, title: String, url: String? = nil, urlId: String, id: String) {
+    public init(isClosed: Bool? = nil, accessibleByGroupIds: [String]? = nil, rootCommentCount: Int64, commentCount: Int64, createdAt: Date, title: String? = nil, url: String? = nil, urlId: String, id: String) {
         self.isClosed = isClosed
         self.accessibleByGroupIds = accessibleByGroupIds
         self.rootCommentCount = rootCommentCount
@@ -52,7 +52,7 @@ public struct APIPage: Sendable, Codable, Hashable {
         try container.encode(rootCommentCount, forKey: .rootCommentCount)
         try container.encode(commentCount, forKey: .commentCount)
         try container.encode(createdAt, forKey: .createdAt)
-        try container.encode(title, forKey: .title)
+        try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(url, forKey: .url)
         try container.encode(urlId, forKey: .urlId)
         try container.encode(id, forKey: .id)

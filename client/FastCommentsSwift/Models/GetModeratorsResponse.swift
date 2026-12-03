@@ -10,9 +10,9 @@ import Foundation
 public struct GetModeratorsResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var moderators: [Moderator]
+    public var moderators: [APIModerator]
 
-    public init(status: APIStatus, moderators: [Moderator]) {
+    public init(status: APIStatus, moderators: [APIModerator]) {
         self.status = status
         self.moderators = moderators
     }

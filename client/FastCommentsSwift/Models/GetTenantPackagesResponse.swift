@@ -10,9 +10,9 @@ import Foundation
 public struct GetTenantPackagesResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var tenantPackages: [TenantPackage]
+    public var tenantPackages: [APITenantPackage]
 
-    public init(status: APIStatus, tenantPackages: [TenantPackage]) {
+    public init(status: APIStatus, tenantPackages: [APITenantPackage]) {
         self.status = status
         self.tenantPackages = tenantPackages
     }

@@ -10,9 +10,9 @@ import Foundation
 public struct GetCachedNotificationCountResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var data: UserNotificationCount
+    public var data: APIUserNotificationCount
 
-    public init(status: APIStatus, data: UserNotificationCount) {
+    public init(status: APIStatus, data: APIUserNotificationCount) {
         self.status = status
         self.data = data
     }

@@ -10,9 +10,9 @@ import Foundation
 public struct APIGetUserBadgesResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var userBadges: [UserBadge]
+    public var userBadges: [APIUserBadge]
 
-    public init(status: APIStatus, userBadges: [UserBadge]) {
+    public init(status: APIStatus, userBadges: [APIUserBadge]) {
         self.status = status
         self.userBadges = userBadges
     }

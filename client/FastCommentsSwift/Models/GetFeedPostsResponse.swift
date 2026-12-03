@@ -10,9 +10,9 @@ import Foundation
 public struct GetFeedPostsResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var feedPosts: [FeedPost]
+    public var feedPosts: [APIFeedPost]
 
-    public init(status: APIStatus, feedPosts: [FeedPost]) {
+    public init(status: APIStatus, feedPosts: [APIFeedPost]) {
         self.status = status
         self.feedPosts = feedPosts
     }

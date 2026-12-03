@@ -9,13 +9,55 @@ import Foundation
 
 public struct GetCommentsForUserResponse: Sendable, Codable, Hashable {
 
+    public var status: String
+    public var code: String?
+    public var reason: String?
+    public var comments: [PublicCommentWithPage]
+    public var user: UserSessionInfo?
+    public var includesPastPages: Bool?
+    public var isDemo: Bool?
+    public var customConfig: CustomConfigParameters?
+    public var commentCount: Int?
+    public var isWhiteLabeled: Bool?
+    public var isSiteAdmin: Bool?
+    public var isProd: Bool?
+    public var isCrawler: Bool?
+    public var hasMore: Bool?
     public var moderatingTenantIds: [String]?
 
-    public init(moderatingTenantIds: [String]? = nil) {
+    public init(status: String, code: String? = nil, reason: String? = nil, comments: [PublicCommentWithPage], user: UserSessionInfo? = nil, includesPastPages: Bool? = nil, isDemo: Bool? = nil, customConfig: CustomConfigParameters? = nil, commentCount: Int? = nil, isWhiteLabeled: Bool? = nil, isSiteAdmin: Bool? = nil, isProd: Bool? = nil, isCrawler: Bool? = nil, hasMore: Bool? = nil, moderatingTenantIds: [String]? = nil) {
+        self.status = status
+        self.code = code
+        self.reason = reason
+        self.comments = comments
+        self.user = user
+        self.includesPastPages = includesPastPages
+        self.isDemo = isDemo
+        self.customConfig = customConfig
+        self.commentCount = commentCount
+        self.isWhiteLabeled = isWhiteLabeled
+        self.isSiteAdmin = isSiteAdmin
+        self.isProd = isProd
+        self.isCrawler = isCrawler
+        self.hasMore = hasMore
         self.moderatingTenantIds = moderatingTenantIds
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case status
+        case code
+        case reason
+        case comments
+        case user
+        case includesPastPages
+        case isDemo
+        case customConfig
+        case commentCount
+        case isWhiteLabeled
+        case isSiteAdmin
+        case isProd
+        case isCrawler
+        case hasMore
         case moderatingTenantIds
     }
 
@@ -23,6 +65,20 @@ public struct GetCommentsForUserResponse: Sendable, Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(status, forKey: .status)
+        try container.encodeIfPresent(code, forKey: .code)
+        try container.encodeIfPresent(reason, forKey: .reason)
+        try container.encode(comments, forKey: .comments)
+        try container.encodeIfPresent(user, forKey: .user)
+        try container.encodeIfPresent(includesPastPages, forKey: .includesPastPages)
+        try container.encodeIfPresent(isDemo, forKey: .isDemo)
+        try container.encodeIfPresent(customConfig, forKey: .customConfig)
+        try container.encodeIfPresent(commentCount, forKey: .commentCount)
+        try container.encodeIfPresent(isWhiteLabeled, forKey: .isWhiteLabeled)
+        try container.encodeIfPresent(isSiteAdmin, forKey: .isSiteAdmin)
+        try container.encodeIfPresent(isProd, forKey: .isProd)
+        try container.encodeIfPresent(isCrawler, forKey: .isCrawler)
+        try container.encodeIfPresent(hasMore, forKey: .hasMore)
         try container.encodeIfPresent(moderatingTenantIds, forKey: .moderatingTenantIds)
     }
 }

@@ -10,9 +10,9 @@ import Foundation
 public struct CombineQuestionResultsWithCommentsResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var data: FindCommentsByRangeResponse
+    public var data: APIQuestionResultsWithComments
 
-    public init(status: APIStatus, data: FindCommentsByRangeResponse) {
+    public init(status: APIStatus, data: APIQuestionResultsWithComments) {
         self.status = status
         self.data = data
     }

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **defaultValue** | **Double** |  | [optional] 
 **labelNegative** | **String** |  | [optional] 
 **labelPositive** | **String** |  | [optional] 
-**customOptions** | [QuestionConfigCustomOptionsInner] |  | [optional] 
+**customOptions** | [CreateQuestionConfigBodyCustomOptionsInner] |  | [optional] 
 **subQuestionIds** | **[String]** |  | [optional] 
 **alwaysShowSubQuestions** | **Bool** |  | [optional] 
 **subQuestionConditions** | [SubQuestionCondition] |  | [optional] 

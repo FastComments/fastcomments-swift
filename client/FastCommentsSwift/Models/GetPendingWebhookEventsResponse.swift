@@ -10,9 +10,9 @@ import Foundation
 public struct GetPendingWebhookEventsResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var pendingWebhookEvents: [PendingCommentToSyncOutbound]
+    public var pendingWebhookEvents: [APIPendingWebhookEvent]
 
-    public init(status: APIStatus, pendingWebhookEvents: [PendingCommentToSyncOutbound]) {
+    public init(status: APIStatus, pendingWebhookEvents: [APIPendingWebhookEvent]) {
         self.status = status
         self.pendingWebhookEvents = pendingWebhookEvents
     }

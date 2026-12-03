@@ -11,16 +11,16 @@ public struct APISSOUser: Sendable, Codable, Hashable {
 
     public var id: String
     public var username: String
-    public var websiteUrl: String
-    public var email: String
-    public var signUpDate: Int64
-    public var createdFromUrlId: String
-    public var loginCount: Int
-    public var avatarSrc: String
-    public var optedInNotifications: Bool
-    public var optedInSubscriptionNotifications: Bool
-    public var displayLabel: String
-    public var displayName: String
+    public var websiteUrl: String?
+    public var email: String?
+    public var signUpDate: Int64?
+    public var createdFromUrlId: String?
+    public var loginCount: Int?
+    public var avatarSrc: String?
+    public var optedInNotifications: Bool?
+    public var optedInSubscriptionNotifications: Bool?
+    public var displayLabel: String?
+    public var displayName: String?
     public var isAccountOwner: Bool?
     public var isAdminAdmin: Bool?
     public var isCommentModeratorAdmin: Bool?
@@ -30,7 +30,7 @@ public struct APISSOUser: Sendable, Codable, Hashable {
     public var hasBlockedUsers: Bool?
     public var groupIds: [String]?
 
-    public init(id: String, username: String, websiteUrl: String, email: String, signUpDate: Int64, createdFromUrlId: String, loginCount: Int, avatarSrc: String, optedInNotifications: Bool, optedInSubscriptionNotifications: Bool, displayLabel: String, displayName: String, isAccountOwner: Bool? = nil, isAdminAdmin: Bool? = nil, isCommentModeratorAdmin: Bool? = nil, isProfileActivityPrivate: Bool? = nil, isProfileCommentsPrivate: Bool? = nil, isProfileDMDisabled: Bool? = nil, hasBlockedUsers: Bool? = nil, groupIds: [String]? = nil) {
+    public init(id: String, username: String, websiteUrl: String? = nil, email: String? = nil, signUpDate: Int64? = nil, createdFromUrlId: String? = nil, loginCount: Int? = nil, avatarSrc: String? = nil, optedInNotifications: Bool? = nil, optedInSubscriptionNotifications: Bool? = nil, displayLabel: String? = nil, displayName: String? = nil, isAccountOwner: Bool? = nil, isAdminAdmin: Bool? = nil, isCommentModeratorAdmin: Bool? = nil, isProfileActivityPrivate: Bool? = nil, isProfileCommentsPrivate: Bool? = nil, isProfileDMDisabled: Bool? = nil, hasBlockedUsers: Bool? = nil, groupIds: [String]? = nil) {
         self.id = id
         self.username = username
         self.websiteUrl = websiteUrl
@@ -82,16 +82,16 @@ public struct APISSOUser: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(username, forKey: .username)
-        try container.encode(websiteUrl, forKey: .websiteUrl)
-        try container.encode(email, forKey: .email)
-        try container.encode(signUpDate, forKey: .signUpDate)
-        try container.encode(createdFromUrlId, forKey: .createdFromUrlId)
-        try container.encode(loginCount, forKey: .loginCount)
-        try container.encode(avatarSrc, forKey: .avatarSrc)
-        try container.encode(optedInNotifications, forKey: .optedInNotifications)
-        try container.encode(optedInSubscriptionNotifications, forKey: .optedInSubscriptionNotifications)
-        try container.encode(displayLabel, forKey: .displayLabel)
-        try container.encode(displayName, forKey: .displayName)
+        try container.encodeIfPresent(websiteUrl, forKey: .websiteUrl)
+        try container.encodeIfPresent(email, forKey: .email)
+        try container.encodeIfPresent(signUpDate, forKey: .signUpDate)
+        try container.encodeIfPresent(createdFromUrlId, forKey: .createdFromUrlId)
+        try container.encodeIfPresent(loginCount, forKey: .loginCount)
+        try container.encodeIfPresent(avatarSrc, forKey: .avatarSrc)
+        try container.encodeIfPresent(optedInNotifications, forKey: .optedInNotifications)
+        try container.encodeIfPresent(optedInSubscriptionNotifications, forKey: .optedInSubscriptionNotifications)
+        try container.encodeIfPresent(displayLabel, forKey: .displayLabel)
+        try container.encodeIfPresent(displayName, forKey: .displayName)
         try container.encodeIfPresent(isAccountOwner, forKey: .isAccountOwner)
         try container.encodeIfPresent(isAdminAdmin, forKey: .isAdminAdmin)
         try container.encodeIfPresent(isCommentModeratorAdmin, forKey: .isCommentModeratorAdmin)

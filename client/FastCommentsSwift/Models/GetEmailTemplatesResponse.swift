@@ -10,9 +10,9 @@ import Foundation
 public struct GetEmailTemplatesResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var emailTemplates: [CustomEmailTemplate]
+    public var emailTemplates: [APICustomEmailTemplate]
 
-    public init(status: APIStatus, emailTemplates: [CustomEmailTemplate]) {
+    public init(status: APIStatus, emailTemplates: [APICustomEmailTemplate]) {
         self.status = status
         self.emailTemplates = emailTemplates
     }

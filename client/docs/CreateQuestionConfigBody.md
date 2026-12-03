@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **defaultValue** | **Double** |  | [optional] 
 **labelNegative** | **String** |  | [optional] 
 **labelPositive** | **String** |  | [optional] 
-**customOptions** | [QuestionConfigCustomOptionsInner] |  | [optional] 
+**customOptions** | [CreateQuestionConfigBodyCustomOptionsInner] |  | [optional] 
 **subQuestionIds** | **[String]** |  | [optional] 
 **alwaysShowSubQuestions** | **Bool** |  | [optional] 
 **subQuestionConditions** | [SubQuestionCondition] | Show a sub-question only when this question&#39;s answer matches its rule. | [optional] 

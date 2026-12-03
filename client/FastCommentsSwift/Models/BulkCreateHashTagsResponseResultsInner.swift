@@ -10,7 +10,7 @@ import Foundation
 public struct BulkCreateHashTagsResponseResultsInner: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var hashTag: TenantHashTag?
+    public var hashTag: APIHashTag?
     public var reason: String?
     public var code: String?
     public var secondaryCode: String?
@@ -19,7 +19,7 @@ public struct BulkCreateHashTagsResponseResultsInner: Sendable, Codable, Hashabl
     public var translatedError: String?
     public var customConfig: CustomConfigParameters?
 
-    public init(status: APIStatus, hashTag: TenantHashTag? = nil, reason: String? = nil, code: String? = nil, secondaryCode: String? = nil, bannedUntil: Int64? = nil, maxCharacterLength: Int? = nil, translatedError: String? = nil, customConfig: CustomConfigParameters? = nil) {
+    public init(status: APIStatus, hashTag: APIHashTag? = nil, reason: String? = nil, code: String? = nil, secondaryCode: String? = nil, bannedUntil: Int64? = nil, maxCharacterLength: Int? = nil, translatedError: String? = nil, customConfig: CustomConfigParameters? = nil) {
         self.status = status
         self.hashTag = hashTag
         self.reason = reason

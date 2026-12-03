@@ -59,7 +59,7 @@ public struct APIAuditLog: Sendable, Codable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case id = "_id"
+        case id
         case userId
         case username
         case resourceName
@@ -100,3 +100,5 @@ public struct APIAuditLog: Sendable, Codable, Hashable {
     }
 }
 
+
+extension APIAuditLog: Identifiable {}

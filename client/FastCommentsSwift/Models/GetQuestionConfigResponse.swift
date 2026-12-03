@@ -10,9 +10,9 @@ import Foundation
 public struct GetQuestionConfigResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var questionConfig: QuestionConfig
+    public var questionConfig: APIQuestionConfig
 
-    public init(status: APIStatus, questionConfig: QuestionConfig) {
+    public init(status: APIStatus, questionConfig: APIQuestionConfig) {
         self.status = status
         self.questionConfig = questionConfig
     }

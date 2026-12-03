@@ -10,26 +10,26 @@ import Foundation
 public struct APITenantDailyUsage: Sendable, Codable, Hashable {
 
     public var id: String
-    public var tenantId: String
+    public var tenantId: String?
     public var yearNumber: Double
     public var monthNumber: Double
     public var dayNumber: Double
-    public var commentFetchCount: Double
-    public var commentCreateCount: Double
-    public var conversationCreateCount: Double
-    public var voteCount: Double
-    public var accountCreatedCount: Double
-    public var userMentionSearch: Double
-    public var hashTagSearch: Double
-    public var gifSearchTrending: Double
-    public var gifSearch: Double
-    public var apiCreditsUsed: Double
+    public var commentFetchCount: Double?
+    public var commentCreateCount: Double?
+    public var conversationCreateCount: Double?
+    public var voteCount: Double?
+    public var accountCreatedCount: Double?
+    public var userMentionSearch: Double?
+    public var hashTagSearch: Double?
+    public var gifSearchTrending: Double?
+    public var gifSearch: Double?
+    public var apiCreditsUsed: Double?
     public var createdAt: Date
-    public var billed: Bool
-    public var ignored: Bool
-    public var apiErrorCount: Double
+    public var billed: Bool?
+    public var ignored: Bool?
+    public var apiErrorCount: Double?
 
-    public init(id: String, tenantId: String, yearNumber: Double, monthNumber: Double, dayNumber: Double, commentFetchCount: Double, commentCreateCount: Double, conversationCreateCount: Double, voteCount: Double, accountCreatedCount: Double, userMentionSearch: Double, hashTagSearch: Double, gifSearchTrending: Double, gifSearch: Double, apiCreditsUsed: Double, createdAt: Date, billed: Bool, ignored: Bool, apiErrorCount: Double) {
+    public init(id: String, tenantId: String? = nil, yearNumber: Double, monthNumber: Double, dayNumber: Double, commentFetchCount: Double? = nil, commentCreateCount: Double? = nil, conversationCreateCount: Double? = nil, voteCount: Double? = nil, accountCreatedCount: Double? = nil, userMentionSearch: Double? = nil, hashTagSearch: Double? = nil, gifSearchTrending: Double? = nil, gifSearch: Double? = nil, apiCreditsUsed: Double? = nil, createdAt: Date, billed: Bool? = nil, ignored: Bool? = nil, apiErrorCount: Double? = nil) {
         self.id = id
         self.tenantId = tenantId
         self.yearNumber = yearNumber
@@ -78,24 +78,24 @@ public struct APITenantDailyUsage: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
-        try container.encode(tenantId, forKey: .tenantId)
+        try container.encodeIfPresent(tenantId, forKey: .tenantId)
         try container.encode(yearNumber, forKey: .yearNumber)
         try container.encode(monthNumber, forKey: .monthNumber)
         try container.encode(dayNumber, forKey: .dayNumber)
-        try container.encode(commentFetchCount, forKey: .commentFetchCount)
-        try container.encode(commentCreateCount, forKey: .commentCreateCount)
-        try container.encode(conversationCreateCount, forKey: .conversationCreateCount)
-        try container.encode(voteCount, forKey: .voteCount)
-        try container.encode(accountCreatedCount, forKey: .accountCreatedCount)
-        try container.encode(userMentionSearch, forKey: .userMentionSearch)
-        try container.encode(hashTagSearch, forKey: .hashTagSearch)
-        try container.encode(gifSearchTrending, forKey: .gifSearchTrending)
-        try container.encode(gifSearch, forKey: .gifSearch)
-        try container.encode(apiCreditsUsed, forKey: .apiCreditsUsed)
+        try container.encodeIfPresent(commentFetchCount, forKey: .commentFetchCount)
+        try container.encodeIfPresent(commentCreateCount, forKey: .commentCreateCount)
+        try container.encodeIfPresent(conversationCreateCount, forKey: .conversationCreateCount)
+        try container.encodeIfPresent(voteCount, forKey: .voteCount)
+        try container.encodeIfPresent(accountCreatedCount, forKey: .accountCreatedCount)
+        try container.encodeIfPresent(userMentionSearch, forKey: .userMentionSearch)
+        try container.encodeIfPresent(hashTagSearch, forKey: .hashTagSearch)
+        try container.encodeIfPresent(gifSearchTrending, forKey: .gifSearchTrending)
+        try container.encodeIfPresent(gifSearch, forKey: .gifSearch)
+        try container.encodeIfPresent(apiCreditsUsed, forKey: .apiCreditsUsed)
         try container.encode(createdAt, forKey: .createdAt)
-        try container.encode(billed, forKey: .billed)
-        try container.encode(ignored, forKey: .ignored)
-        try container.encode(apiErrorCount, forKey: .apiErrorCount)
+        try container.encodeIfPresent(billed, forKey: .billed)
+        try container.encodeIfPresent(ignored, forKey: .ignored)
+        try container.encodeIfPresent(apiErrorCount, forKey: .apiErrorCount)
     }
 }
 

@@ -10,9 +10,9 @@ import Foundation
 public struct GetNotificationsResponse: Sendable, Codable, Hashable {
 
     public var status: APIStatus
-    public var notifications: [UserNotification]
+    public var notifications: [APIUserNotification]
 
-    public init(status: APIStatus, notifications: [UserNotification]) {
+    public init(status: APIStatus, notifications: [APIUserNotification]) {
         self.status = status
         self.notifications = notifications
     }
